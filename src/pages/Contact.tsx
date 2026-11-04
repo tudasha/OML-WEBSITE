@@ -60,7 +60,7 @@ const Contact = () => {
       const body = encodeURIComponent(
         `Nume: ${validationResult.data.name}\nEmail: ${validationResult.data.email}\n\n${validationResult.data.message}`
       );
-      window.open(`mailto:oradeamusiclab@gmail.com?subject=${subject}&body=${body}`, "_blank");
+      window.open(`mailto:contact@oradeamusiclab.org?subject=${subject}&body=${body}`, "_blank");
 
       toast({
         title: "Mesaj pregătit!",
@@ -211,7 +211,7 @@ const Contact = () => {
 
               <div className="space-y-4">
                 <a
-                  href="mailto:oradeamusiclab@gmail.com"
+                  href="mailto:contact@oradeamusiclab.org"
                   className="flex items-center gap-4 p-4 bg-background rounded-xl shadow-sm hover:shadow-md transition-shadow group"
                 >
                   <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -219,7 +219,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Email</p>
-                    <p className="font-medium text-foreground">oradeamusiclab@gmail.com</p>
+                    <p className="font-medium text-foreground">contact@oradeamusiclab.org</p>
                   </div>
                 </a>
 

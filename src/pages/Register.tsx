@@ -455,7 +455,7 @@ const Register = () => {
                 <li>Dreptul de a solicita Oradea Music Lab (OML) corectarea oricărei inexactități din datele personale.</li>
               </ul>
               <p>
-                Aplicantul acestui formular își poate exercita oricare din drepturile menționate anterior prin transmiterea unei solicitări la adresa de e-mail: <strong className="text-foreground">oradeamusiclab@gmail.com</strong>.
+                Aplicantul acestui formular își poate exercita oricare din drepturile menționate anterior prin transmiterea unei solicitări la adresa de e-mail: <strong className="text-foreground">contact@oradeamusiclab.org</strong>.
               </p>
               <p>
                 Datele personale pe care le furnizați în acest formular vor fi utilizate exclusiv în scopul administrării și organizării acestui eveniment. Aceste informații pot include numele, prenumele, adresa de e-mail, numărul de telefon etc. Datele dvs. personale vor fi stocate și procesate în condiții de securitate, conform prevederilor GDPR, și nu vor fi distribuite sau partajate cu terți fără consimțământul dvs. explicit.

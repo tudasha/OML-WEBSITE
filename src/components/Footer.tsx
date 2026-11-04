@@ -36,7 +36,7 @@ const Footer = () => {
                 <Instagram className="w-6 h-6" />
               </a>
               <a
-                href="mailto:oradeamusiclab@gmail.com"
+                href="mailto:contact@oradeamusiclab.org"
                 className="text-white/60 hover:text-primary transition-colors"
                 aria-label="Email"
               >
@@ -72,10 +72,10 @@ const Footer = () => {
             <h4 className="font-display font-semibold text-lg mb-4">Contact</h4>
             <div className="space-y-3 text-sm">
               <a 
-                href="mailto:oradeamusiclab@gmail.com"
+                href="mailto:contact@oradeamusiclab.org"
                 className="text-white/70 hover:text-primary transition-colors block"
               >
-                oradeamusiclab@gmail.com
+                contact@oradeamusiclab.org
               </a>
               <a 
                 href="https://www.instagram.com/oradeamusiclab/"
