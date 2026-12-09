@@ -9,7 +9,6 @@ import madiPhoto from "@/assets/team/madi-mihai.jpg";
 import alexiaPhoto from "@/assets/team/alexia-mateas.jpeg";
 import claudiuPhoto from "@/assets/team/claudiu-rostas.jpeg";
 import dariaPhoto from "@/assets/team/sburlea-daria.jpg";
-import medeeaPhoto from "@/assets/team/craciun-medeea.jpg";
 import teamBackground from "@/assets/team/team-background.jpg";
 
 // Decor Higgsfield (Faza 15) — note muzicale, panglică, granule; SVG generate cu recraft_v4_1,
@@ -29,15 +28,15 @@ interface TeamMember {
 // Roster actualizat de client (2026-09-10): doar nume + rol + poză, FĂRĂ bio — înlocuiește
 // vechiul model cu secțiuni de scroll imersive per persoană (teamStory/restOfTeam cu
 // description). Alessio Zoica și Octavian Boji au fost eliminați din echipa afișată, la
-// cererea explicită a clientului (nu mai fac parte din listă). Bogdan Tudor nu are încă poză —
+// cererea explicită a clientului (nu mai fac parte din listă). Crăciun Medeea eliminată
+// la fel (2026-12-09); rolurile „Manager …” redenumite „Director …” la cererea clientului. Bogdan Tudor nu are încă poză —
 // `photo` rămâne undefined, cardul lui arată un placeholder până vine poza.
 const team: TeamMember[] = [
   { name: "Madi Mihai", role: "Fondator & Președinte", photo: madiPhoto },
-  { name: "Mateaș Alexia", role: "Manager PR & Marketing", photo: alexiaPhoto },
-  { name: "Rostaș Claudiu", role: "Manager Operațiuni", photo: claudiuPhoto },
-  { name: "Sburlea Daria", role: "Manager HR", photo: dariaPhoto },
-  { name: "Crăciun Medeea", role: "Manager HR", photo: medeeaPhoto },
-  { name: "Bogdan Tudor", role: "Manager IT" },
+  { name: "Mateaș Alexia", role: "Director PR & Marketing", photo: alexiaPhoto },
+  { name: "Rostaș Claudiu", role: "Director Producție Evenimente", photo: claudiuPhoto },
+  { name: "Sburlea Daria", role: "Director HR", photo: dariaPhoto },
+  { name: "Bogdan Tudor", role: "Director IT" },
 ];
 
 // Fondatorul primește un card propriu, mai mare, deasupra grilei — asimetria "1 card
@@ -167,7 +166,7 @@ const Team = () => {
         {/* Restul echipei — grilă uniformă, doar nume + rol + poză (fără bio). */}
         <section className="relative pb-20 md:pb-28">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-10 max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 gap-8 md:gap-10 max-w-2xl mx-auto">
               {restOfTeam.map((member, index) => (
                 <MemberCard key={member.name} member={member} index={index} shouldReduceMotion={!!shouldReduceMotion} />
               ))}
