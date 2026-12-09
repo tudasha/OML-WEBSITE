@@ -1,14 +1,24 @@
 <!doctype html>
 <html lang="ro">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2N3KSD4QNB"></script>
+    <!-- Google Consent Mode v2: TOTUL "denied" înainte de orice alt script. gtag.js (Google
+         Analytics) NU se încarcă aici — doar după acordul pt „analiză”, din src/lib/consent.
+         Nu adăuga scripturi de terți direct în acest fișier: treci-le prin src/lib/consent. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-2N3KSD4QNB');
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'denied',
+        wait_for_update: 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', false);
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

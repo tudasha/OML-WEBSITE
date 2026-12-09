@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -142,4 +141,80 @@
   .section-cream-dark {
     background-color: hsl(var(--cream-dark));
   }
+}
+
+/* Banner + panou de consimțământ cookies (vanilla-cookieconsent), în paleta site-ului.
+   Butoanele principale: text închis pe portocaliu (contrast ~9.4:1) — textul alb pe portocaliu
+   nu trece WCAG AA (vezi Faza 5 din plan). „Accept toate” și „Refuz toate” au același stil. */
+#cc-main {
+  --cc-font-family: "Poppins", system-ui, sans-serif;
+  --cc-modal-border-radius: 1rem;
+  --cc-btn-border-radius: 0.75rem;
+  --cc-bg: hsl(0 0% 100%);
+  --cc-primary-color: hsl(var(--foreground));
+  --cc-secondary-color: hsl(240 5% 35%);
+  --cc-link-color: hsl(var(--foreground));
+  --cc-btn-primary-bg: hsl(var(--primary));
+  --cc-btn-primary-color: hsl(var(--foreground));
+  --cc-btn-primary-border-color: hsl(var(--primary));
+  --cc-btn-primary-hover-bg: hsl(var(--brand-orange-dark));
+  --cc-btn-primary-hover-color: hsl(var(--foreground));
+  --cc-btn-primary-hover-border-color: hsl(var(--brand-orange-dark));
+  --cc-btn-secondary-bg: hsl(var(--cream-dark));
+  --cc-btn-secondary-color: hsl(var(--foreground));
+  --cc-btn-secondary-border-color: hsl(var(--cream-dark));
+  --cc-btn-secondary-hover-bg: hsl(var(--border));
+  --cc-btn-secondary-hover-color: hsl(var(--foreground));
+  --cc-btn-secondary-hover-border-color: hsl(var(--border));
+  --cc-toggle-on-bg: hsl(var(--brand-orange-dark));
+  --cc-toggle-off-bg: hsl(240 5% 55%);
+  --cc-toggle-readonly-bg: hsl(var(--border));
+  --cc-cookie-category-block-bg: hsl(var(--cream));
+  --cc-cookie-category-block-border: hsl(var(--cream-dark));
+  --cc-cookie-category-block-hover-bg: hsl(var(--cream-dark));
+  --cc-cookie-category-block-hover-border: hsl(var(--cream-dark));
+  --cc-cookie-category-expanded-block-bg: hsl(var(--cream));
+  --cc-cookie-category-expanded-block-hover-bg: hsl(var(--cream-dark));
+  --cc-footer-bg: hsl(var(--cream));
+  --cc-footer-color: hsl(var(--foreground));
+  --cc-footer-border-color: hsl(var(--cream-dark));
+  --cc-separator-border-color: hsl(var(--cream-dark));
+}
+
+#cc-main .cm__title,
+#cc-main .pm__title,
+#cc-main .pm__section-title {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+  font-weight: 600;
+}
+
+/* „Accept toate” și „Refuz toate”: aceeași lățime, nu doar același stil. */
+@media (min-width: 641px) {
+  #cc-main .cm.cm--box .cm__btn[data-role="all"],
+  #cc-main .cm.cm--box .cm__btn[data-role="necessary"] {
+    flex: 0 0 auto;
+    width: 10.5rem;
+    min-width: 0;
+  }
+}
+
+#cc-main a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#cc-main .pm__badge {
+  background: hsl(var(--cream-dark));
+  color: hsl(var(--foreground));
+}
+
+/* Eticheta „Mereu active” rămâne vizibilă și pe mobil (biblioteca ascunde .pm__badge sub 640px). */
+#cc-main .pm__section-title .oml-always-on {
+  display: inline-flex;
+  margin-left: 0.5rem;
+  white-space: nowrap;
 }

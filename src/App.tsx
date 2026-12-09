@@ -12,6 +12,7 @@ import Contact from "./pages/Contact";
 import Donate from "./pages/Donate";
 import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
+import CookiePolicy from "./pages/CookiePolicy";
 import IntroOverlay from "./components/IntroOverlay";
 
 const ScrollToTop = () => {
@@ -44,6 +45,7 @@ const App = () => (
           <Route path="/contact" element={<Contact />} />
           <Route path="/doneaza" element={<Donate />} />
           <Route path="/inregistrare" element={<Register />} />
+          <Route path="/politica-cookies" element={<CookiePolicy />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
