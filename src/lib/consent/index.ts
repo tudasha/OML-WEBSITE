@@ -123,6 +123,41 @@ const recordPolicyVersion = () => {
   });
 };
 
+/**
+ * Trimite o copie a dovezii pe serverul nostru (POST /api/consent, backend-ul event-checkin-app),
+ * ca să putem demonstra consimțământul și dacă vizitatorul și-a șters cookie-urile (GDPR art. 7(1)).
+ * Fără date personale: doar ID-ul aleator, datele, versiunile și alegerile — fără IP stocat, fără
+ * nume. „Fire and forget”: dacă serverul doarme sau cererea eșuează, site-ul nu e afectat.
+ * `keepalive` lasă cererea să ajungă chiar dacă pagina se reîncarcă imediat (retragere acord).
+ */
+const logConsentToServer = () => {
+  const apiUrl = import.meta.env.VITE_API_URL;
+  if (!apiUrl) return; // dev local fără backend
+  try {
+    const cookie = CookieConsent.getCookie();
+    const prefs = CookieConsent.getUserPreferences();
+    const body = {
+      consentId: cookie.consentId,
+      consentTimestamp: cookie.consentTimestamp,
+      lastConsentTimestamp: cookie.lastConsentTimestamp,
+      revision: cookie.revision,
+      policyVersion: POLICY_LAST_UPDATED,
+      acceptType: prefs.acceptType,
+      categories: prefs.acceptedCategories,
+      services: Object.values(prefs.acceptedServices).flat(),
+      language: cookie.languageCode === "en" ? "en" : "ro",
+    };
+    void fetch(`${apiUrl}/api/consent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // dovada rămâne oricum în cookie-ul din browser
+  }
+};
+
 const marketingService = (label: string) => ({ label });
 
 export const initConsent = () => {
@@ -172,10 +207,15 @@ export const initConsent = () => {
       autoDetect: "browser",
       translations: consentTranslations,
     },
-    onFirstConsent: recordPolicyVersion,
+    onFirstConsent: () => {
+      recordPolicyVersion();
+      logConsentToServer();
+    },
     onConsent: applyConsent,
     onChange: () => {
       recordPolicyVersion();
+      // Înainte de applyConsent: la retragerea acordului pt analiză, applyConsent reîncarcă pagina.
+      logConsentToServer();
       applyConsent();
     },
   }).then(() => {

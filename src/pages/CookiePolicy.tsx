@@ -1,7 +1,8 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Cookie, Settings } from "lucide-react";
-import Layout from "@/components/Layout";
+import LegalPage from "@/components/LegalPage";
+import { PRIVACY_POLICY_PATH, formatLegalDate, useLegalLang, type LegalLang, type LegalSection } from "@/lib/legal";
 import { Button } from "@/components/ui/button";
 import { openCookieSettings, useConsentRecord } from "@/lib/consent";
 import {
@@ -15,7 +16,7 @@ import {
 // (ePrivacy) art. 5(3), GDPR art. 7, 12–13 și Ghidurilor EDPB 05/2020 privind consimțământul.
 // ⚠️ Tabelele de aici trebuie să rămână identice cu cele din src/lib/consent/translations.ts.
 
-type Lang = "ro" | "en";
+type Lang = LegalLang;
 
 interface CookieRow {
   name: string;
@@ -27,9 +28,6 @@ interface CookieRow {
 
 const EMAIL = "contact@oradeamusiclab.org";
 const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>;
-
-const formatDate = (iso: string, lang: Lang) =>
-  new Intl.DateTimeFormat(lang === "ro" ? "ro-RO" : "en-GB", { dateStyle: "long" }).format(new Date(iso));
 
 const formatDateTime = (iso: string, lang: Lang) =>
   new Intl.DateTimeFormat(lang === "ro" ? "ro-RO" : "en-GB", { dateStyle: "long", timeStyle: "short" }).format(
@@ -46,13 +44,12 @@ const content: Record<
     tableHeaders: [string, string, string, string, string];
     necessaryRows: CookieRow[];
     analyticsRows: CookieRow[];
-    sections: { id: string; title: string; body: ReactNode }[];
+    sections: LegalSection[];
     yourChoice: string;
     noChoice: string;
     choiceLabels: { id: string; date: string; updated: string; revision: string; categories: string };
     categoryNames: Record<string, string>;
     settingsBtn: string;
-    switchLang: string;
   }
 > = {
   ro: {
@@ -105,7 +102,11 @@ const content: Record<
               Asociațiilor și Fundațiilor sub nr. 30/A/15.04.2026, cu sediul în Mun. Oradea, str. Evreilor Deportați nr.
               4A, sc. A, parter, ap. 6, jud. Bihor, România.
             </p>
-            <p>Pentru orice întrebare despre cookie-uri sau datele tale ne poți scrie la {mail}.</p>
+            <p>
+              Pentru orice întrebare despre cookie-uri sau datele tale ne poți scrie la {mail}. Cum prelucrăm celelalte
+              date personale (de exemplu la înscrierea la evenimente) explicăm în{" "}
+              <Link to={PRIVACY_POLICY_PATH}>Politica de confidențialitate</Link>.
+            </p>
           </>
         ),
       },
@@ -132,8 +133,9 @@ const content: Record<
               (UE) 2016/679 (GDPR).
             </p>
             <p>
-              Cookie-urile strict necesare sunt scutite de consimțământ, conform aceleiași legi, pentru că fără ele nu
-              putem furniza serviciul pe care l-ai cerut, inclusiv păstrarea alegerii tale privind cookie-urile.
+              Cookie-urile strict necesare sunt scutite de consimțământ, conform art. 4 alin. (6) lit. b) din aceeași
+              lege, pentru că fără ele nu putem furniza serviciul pe care l-ai cerut, inclusiv păstrarea alegerii tale
+              privind cookie-urile.
             </p>
           </>
         ),
@@ -220,8 +222,11 @@ const content: Record<
         body: (
           <p>
             Alegerea ta se salvează în browser, în cookie-ul <code>{CONSENT_COOKIE_NAME}</code>, împreună cu un
-            identificator anonim, data și ora alegerii, versiunea listei de cookie-uri și categoriile acceptate. Îți
-            arătăm aceste date mai jos. Dacă ne contactezi în legătură cu consimțământul, poți folosi identificatorul.
+            identificator anonim, data și ora alegerii, versiunea listei de cookie-uri și categoriile acceptate. O copie
+            a acestor date (fără adresa IP și fără alte date despre tine) se trimite pe serverul nostru, ca să putem
+            demonstra consimțământul, conform art. 7 alin. (1) GDPR. Păstrăm copia cel mult 3 ani, apoi o ștergem
+            automat. Îți arătăm datele mai jos. Dacă ne contactezi în legătură cu consimțământul, poți folosi
+            identificatorul.
           </p>
         ),
       },
@@ -248,7 +253,8 @@ const content: Record<
             </p>
             <p>
               Ai dreptul să depui o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter
-              Personal (ANSPDCP), B-dul G-ral. Gheorghe Magheru nr. 28–30, Sector 1, București,{" "}
+              Personal (ANSPDCP), B-dul G-ral. Gheorghe Magheru nr. 28–30, Sector 1, București, cod poștal 010336,{" "}
+              <a href="mailto:anspdcp@dataprotection.ro">anspdcp@dataprotection.ro</a>,{" "}
               <a href="https://www.dataprotection.ro" target="_blank" rel="noopener noreferrer">
                 www.dataprotection.ro
               </a>
@@ -279,7 +285,6 @@ const content: Record<
     },
     categoryNames: { necessary: "strict necesare", analytics: "analiză", marketing: "marketing" },
     settingsBtn: "Setări cookies",
-    switchLang: "English version",
   },
   en: {
     title: "Cookie policy",
@@ -331,7 +336,11 @@ const content: Record<
               54592076, registered in the Register of Associations and Foundations under no. 30/A/15.04.2026, with its
               registered office at str. Evreilor Deportați nr. 4A, sc. A, parter, ap. 6, Oradea, Bihor, Romania.
             </p>
-            <p>For any question about cookies or your data, write to us at {mail}.</p>
+            <p>
+              For any question about cookies or your data, write to us at {mail}. How we handle other personal data
+              (for example when you register for an event) is explained in our{" "}
+              <Link to={`${PRIVACY_POLICY_PATH}?lang=en`}>Privacy policy</Link>.
+            </p>
           </>
         ),
       },
@@ -356,8 +365,8 @@ const content: Record<
               collect relies on consent under Articles 6(1)(a) and 7 of Regulation (EU) 2016/679 (GDPR).
             </p>
             <p>
-              Strictly necessary cookies are exempt from consent under the same law, because without them we cannot
-              provide the service you requested, including remembering your cookie choice.
+              Strictly necessary cookies are exempt from consent under Article 4(6)(b) of the same law, because without
+              them we cannot provide the service you requested, including remembering your cookie choice.
             </p>
           </>
         ),
@@ -445,7 +454,10 @@ const content: Record<
           <p>
             Your choice is saved in your browser, in the <code>{CONSENT_COOKIE_NAME}</code> cookie, together with an
             anonymous identifier, the date and time of the choice, the cookie list version and the accepted categories.
-            We show this record below. You can quote the identifier if you contact us about your consent.
+            A copy of this record (without your IP address or any other data about you) is sent to our server so we
+            can demonstrate consent, as Article 7(1) GDPR requires. We keep the copy for at most 3 years, then it is
+            deleted automatically. We show the record below. You can quote the identifier if you contact us about your
+            consent.
           </p>
         ),
       },
@@ -472,7 +484,8 @@ const content: Record<
             </p>
             <p>
               You have the right to lodge a complaint with the Romanian National Supervisory Authority for Personal Data
-              Processing (ANSPDCP), B-dul G-ral. Gheorghe Magheru nr. 28–30, Sector 1, Bucharest,{" "}
+              Processing (ANSPDCP), B-dul G-ral. Gheorghe Magheru nr. 28–30, Sector 1, Bucharest 010336,{" "}
+              <a href="mailto:anspdcp@dataprotection.ro">anspdcp@dataprotection.ro</a>,{" "}
               <a href="https://www.dataprotection.ro" target="_blank" rel="noopener noreferrer">
                 www.dataprotection.ro
               </a>
@@ -503,7 +516,6 @@ const content: Record<
     },
     categoryNames: { necessary: "strictly necessary", analytics: "analytics", marketing: "marketing" },
     settingsBtn: "Cookie settings",
-    switchLang: "Versiunea în română",
   },
 };
 
@@ -542,78 +554,49 @@ function CookieTableSlot({ kind }: { kind: "necessary" | "analytics" }) {
 }
 
 const CookiePolicy = () => {
-  const [params] = useSearchParams();
-  const lang: Lang = params.get("lang") === "en" ? "en" : "ro";
+  const lang = useLegalLang();
   const c = content[lang];
   const record = useConsentRecord();
 
   return (
-    <Layout>
-      <LangContext.Provider value={lang}>
-      <section className="pt-32 md:pt-40 pb-16 md:pb-24">
-        <div className="container mx-auto px-4">
-          <article lang={lang} className="max-w-3xl mx-auto bg-white/95 rounded-3xl shadow-lg p-6 md:p-10">
-            <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-              <div className="flex items-center gap-3">
-                <Cookie className="w-8 h-8 text-primary shrink-0" aria-hidden="true" />
-                <h1 className="text-3xl md:text-4xl font-display font-bold">{c.title}</h1>
-              </div>
-              <Link
-                to={lang === "ro" ? "?lang=en" : "?"}
-                className="text-sm underline underline-offset-2 hover:text-primary"
-                hrefLang={lang === "ro" ? "en" : "ro"}
-              >
-                {c.switchLang}
-              </Link>
-            </div>
-
-            <p className="text-sm text-muted-foreground mb-6">
-              {c.updated}: {formatDate(POLICY_LAST_UPDATED, lang)} · {c.version}: {CONSENT_REVISION}
-            </p>
-            <p className="text-lg mb-8">{c.intro}</p>
-
-            {/* Alegerea curentă + dovada consimțământului, cu buton de modificare/retragere */}
-            <aside className="mb-10 rounded-2xl border-2 border-primary/30 bg-primary/5 p-5">
-              <h2 className="font-display font-semibold text-lg mb-3">{c.yourChoice}</h2>
-              {record ? (
-                <dl className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm mb-4">
-                  <dt className="text-muted-foreground">{c.choiceLabels.categories}</dt>
-                  <dd className="font-medium">
-                    {record.categories.map((cat) => c.categoryNames[cat] ?? cat).join(", ")}
-                  </dd>
-                  <dt className="text-muted-foreground">{c.choiceLabels.date}</dt>
-                  <dd>{formatDateTime(record.consentTimestamp, lang)}</dd>
-                  <dt className="text-muted-foreground">{c.choiceLabels.updated}</dt>
-                  <dd>{formatDateTime(record.lastConsentTimestamp, lang)}</dd>
-                  <dt className="text-muted-foreground">{c.choiceLabels.revision}</dt>
-                  <dd>{record.revision}</dd>
-                  <dt className="text-muted-foreground">{c.choiceLabels.id}</dt>
-                  <dd className="font-mono text-xs break-all">{record.consentId}</dd>
-                </dl>
-              ) : (
-                <p className="text-sm mb-4">{c.noChoice}</p>
-              )}
-              <Button onClick={openCookieSettings} className="font-semibold text-foreground">
-                <Settings className="w-4 h-4 mr-2" aria-hidden="true" />
-                {c.settingsBtn}
-              </Button>
-            </aside>
-
-            <div className="prose prose-neutral max-w-none prose-headings:font-display prose-a:text-foreground prose-a:underline-offset-2 hover:prose-a:text-primary prose-h3:text-lg">
-              {c.sections.map((s) => (
-                <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
-                  <h2 id={`${s.id}-title`} className="text-xl md:text-2xl">
-                    {s.title}
-                  </h2>
-                  {s.body}
-                </section>
-              ))}
-            </div>
-          </article>
-        </div>
-      </section>
-      </LangContext.Provider>
-    </Layout>
+    <LangContext.Provider value={lang}>
+      <LegalPage
+        lang={lang}
+        icon={Cookie}
+        title={c.title}
+        meta={`${c.updated}: ${formatLegalDate(POLICY_LAST_UPDATED, lang)} · ${c.version}: ${CONSENT_REVISION}`}
+        intro={c.intro}
+        sections={c.sections}
+        aside={
+          // Alegerea curentă + dovada consimțământului, cu buton de modificare/retragere
+          <aside className="mb-10 rounded-2xl border-2 border-primary/30 bg-primary/5 p-5">
+            <h2 className="font-display font-semibold text-lg mb-3">{c.yourChoice}</h2>
+            {record ? (
+              <dl className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm mb-4">
+                <dt className="text-muted-foreground">{c.choiceLabels.categories}</dt>
+                <dd className="font-medium">
+                  {record.categories.map((cat) => c.categoryNames[cat] ?? cat).join(", ")}
+                </dd>
+                <dt className="text-muted-foreground">{c.choiceLabels.date}</dt>
+                <dd>{formatDateTime(record.consentTimestamp, lang)}</dd>
+                <dt className="text-muted-foreground">{c.choiceLabels.updated}</dt>
+                <dd>{formatDateTime(record.lastConsentTimestamp, lang)}</dd>
+                <dt className="text-muted-foreground">{c.choiceLabels.revision}</dt>
+                <dd>{record.revision}</dd>
+                <dt className="text-muted-foreground">{c.choiceLabels.id}</dt>
+                <dd className="font-mono text-xs break-all">{record.consentId}</dd>
+              </dl>
+            ) : (
+              <p className="text-sm mb-4">{c.noChoice}</p>
+            )}
+            <Button onClick={openCookieSettings} className="font-semibold text-foreground">
+              <Settings className="w-4 h-4 mr-2" aria-hidden="true" />
+              {c.settingsBtn}
+            </Button>
+          </aside>
+        }
+      />
+    </LangContext.Provider>
   );
 };
 

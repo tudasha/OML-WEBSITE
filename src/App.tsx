@@ -13,6 +13,7 @@ import Donate from "./pages/Donate";
 import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
 import CookiePolicy from "./pages/CookiePolicy";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import IntroOverlay from "./components/IntroOverlay";
 
 const ScrollToTop = () => {
@@ -46,6 +47,7 @@ const App = () => (
           <Route path="/doneaza" element={<Donate />} />
           <Route path="/inregistrare" element={<Register />} />
           <Route path="/politica-cookies" element={<CookiePolicy />} />
+          <Route path="/politica-confidentialitate" element={<PrivacyPolicy />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

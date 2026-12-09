@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Instagram, Mail, Heart } from "lucide-react";
 import { openCookieSettings } from "@/lib/consent";
 import { COOKIE_POLICY_PATH } from "@/lib/consent/constants";
+import { PRIVACY_POLICY_PATH } from "@/lib/legal";
 import { BLOB_PATH } from "@/lib/blob-shape";
 
 const Footer = () => {
@@ -104,7 +105,10 @@ const Footer = () => {
           <p>© {currentYear} Asociația Oradea Music Lab. Toate drepturile rezervate.</p>
           {/* Retragerea acordului trebuie să fie la fel de ușoară ca acordarea lui (GDPR art. 7(3)) —
               link vizibil pe fiecare pagină, deschide direct panoul de setări. */}
-          <nav aria-label="Cookies" className="flex items-center gap-4">
+          <nav aria-label="Informații legale" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <Link to={PRIVACY_POLICY_PATH} className="text-white/70 hover:text-primary transition-colors underline-offset-2 hover:underline">
+              Politica de confidențialitate
+            </Link>
             <Link to={COOKIE_POLICY_PATH} className="text-white/70 hover:text-primary transition-colors underline-offset-2 hover:underline">
               Politica de cookies
             </Link>

@@ -7,6 +7,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CheckCircle, Loader2, Ticket, User, Mail, Utensils, Map, Camera, ShieldCheck, Heart } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Link } from "react-router-dom";
+import { PRIVACY_POLICY_PATH } from "@/lib/legal";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Layout from "@/components/Layout";
@@ -473,6 +475,13 @@ const Register = () => {
               </div>
               <p>
                 La datele colectate prin acest formular vor avea acces doar cei implicați în organizarea înscrierilor la acest eveniment, iar acestea nu vor fi utilizate în alt scop decât cel declarat. OML va păstra datele personale atât timp cât este necesar pentru scopul declarat.
+              </p>
+              <p>
+                Detalii complete despre datele prelucrate, durata păstrării și drepturile tale găsești în{" "}
+                <Link to={PRIVACY_POLICY_PATH} target="_blank" className="text-primary underline">
+                  Politica de confidențialitate
+                </Link>
+                .
               </p>
             </div>
           </div>
